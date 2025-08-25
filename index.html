@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplified Operator - Sound Design Test</title>
+    <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+        
+        .oscillator-section {
+            background: #2a2a2a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .oscillator-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #4a9eff;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: inline-block;
+            width: 80px;
+            font-size: 14px;
+        }
+        
+        .waveform-buttons {
+            display: inline-flex;
+            gap: 5px;
+        }
+        
+        .wave-btn {
+            padding: 5px 10px;
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .wave-btn:hover {
+            background: #444;
+        }
+        
+        .wave-btn.active {
+            background: #4a9eff;
+            border-color: #4a9eff;
+        }
+        
+        input[type="range"] {
+            width: 200px;
+            vertical-align: middle;
+        }
+        
+        .value-display {
+            display: inline-block;
+            width: 60px;
+            text-align: right;
+            color: #4a9eff;
+        }
+        
+        .main-controls {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .play-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            background: #4a9eff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        
+        .play-button:hover {
+            background: #3a8eef;
+        }
+        
+        .play-button.playing {
+            background: #ff4a4a;
+        }
+        
+        .preset-section {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .preset-btn {
+            padding: 10px;
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .preset-btn:hover {
+            background: #444;
+            border-color: #4a9eff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎛️ Simplified Operator</h1>
+    
+    <button class="play-button" id="playBtn">▶️ Start Audio (Click to Enable)</button>
+    
+    <!-- Oscillator A -->
+    <div class="oscillator-section">
+        <div class="oscillator-title">OSCILLATOR A</div>
+        
+        <div class="control-group">
+            <label>Waveform:</label>
+            <div class="waveform-buttons" data-osc="A">
+                <button class="wave-btn active" data-wave="sine">Sine</button>
+                <button class="wave-btn" data-wave="triangle">Triangle</button>
+                <button class="wave-btn" data-wave="sawtooth">Saw</button>
+                <button class="wave-btn" data-wave="square">Square</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Volume:</label>
+            <input type="range" id="volA" min="0" max="100" value="50">
+            <span class="value-display" id="volADisplay">50%</span>
+        </div>
+        
+        <div class="control-group">
+            <label>Octave:</label>
+            <input type="range" id="octaveA" min="-2" max="2" value="0">
+            <span class="value-display" id="octaveADisplay">0</span>
+        </div>
+    </div>
+    
+    <!-- Oscillator B -->
+    <div class="oscillator-section">
+        <div class="oscillator-title">OSCILLATOR B</div>
+        
+        <div class="control-group">
+            <label>Waveform:</label>
+            <div class="waveform-buttons" data-osc="B">
+                <button class="wave-btn" data-wave="sine">Sine</button>
+                <button class="wave-btn active" data-wave="triangle">Triangle</button>
+                <button class="wave-btn" data-wave="sawtooth">Saw</button>
+                <button class="wave-btn" data-wave="square">Square</button>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <label>Volume:</label>
+            <input type="range" id="volB" min="0" max="100" value="50">
+            <span class="value-display" id="volBDisplay">50%</span>
+        </div>
+        
+        <div class="control-group">
+            <label>Detune:</label>
+            <input type="range" id="detuneB" min="-50" max="50" value="0">
+            <span class="value-display" id="detuneBDisplay">0 cents</span>
+        </div>
+    </div>
+    
+    <!-- Main Controls -->
+    <div class="main-controls">
+        <div class="control-group">
+            <label>Filter Cutoff:</label>
+            <input type="range" id="filterFreq" min="50" max="5000" value="1200">
+            <span class="value-display" id="filterDisplay">1200 Hz</span>
+        </div>
+        
+        <div class="control-group">
+            <label>Resonance:</label>
+            <input type="range" id="filterRes" min="0" max="30" value="1">
+            <span class="value-display" id="resDisplay">1</span>
+        </div>
+        
+        <div class="control-group">
+            <label>Master Vol:</label>
+            <input type="range" id="masterVol" min="0" max="100" value="30">
+            <span class="value-display" id="masterDisplay">30%</span>
+        </div>
+    </div>
+    
+    <!-- Presets -->
+    <div class="preset-section">
+        <div class="oscillator-title">HOUSE/TECHNO PRESETS</div>
+        <div class="preset-buttons">
+            <button class="preset-btn" data-preset="fat-bass">🔊 Fat Bass</button>
+            <button class="preset-btn" data-preset="acid">🟡 Acid Bass</button>
+            <button class="preset-btn" data-preset="sub">🎵 Sub Bass</button>
+            <button class="preset-btn" data-preset="lead">✨ Detuned Lead</button>
+        </div>
+    </div>
+    
+    <script src="operator.js"></script>
+</body>
+</html>

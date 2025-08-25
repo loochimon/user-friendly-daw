@@ -1,0 +1,261 @@
+.drum-sequencer {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.sequencer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.sequencer-header h2 {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+}
+
+.clear-all-btn {
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-all-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.sequencer-grid {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.step-numbers {
+  display: flex;
+  margin-bottom: 10px;
+  padding-left: 148px;
+  gap: 8px;
+}
+
+.drum-label-spacer {
+  width: 140px;
+}
+
+.step-number {
+  width: 40px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.step-number.active {
+  color: #fbbf24;
+  text-shadow: 0 0 10px #fbbf24;
+}
+
+.drum-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.drum-label {
+  width: 140px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s;
+}
+
+.drum-label:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.drum-label.drag-over {
+  background: rgba(76, 175, 80, 0.3);
+  border-color: #4CAF50;
+}
+
+.drum-name {
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.drum-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sample-btn,
+.test-btn,
+.tone-test-btn,
+.clear-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 24px;
+  padding: 0;
+  margin: 1px;
+}
+
+.sample-btn:hover {
+  background: rgba(76, 175, 80, 0.8);
+  transform: scale(1.1);
+}
+
+.test-btn:hover {
+  background: rgba(59, 130, 246, 0.8);
+  transform: scale(1.1);
+}
+
+.tone-test-btn:hover {
+  background: rgba(168, 85, 247, 0.8);
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.4);
+}
+
+.clear-btn:hover {
+  background: rgba(239, 68, 68, 0.8);
+  transform: scale(1.1);
+}
+
+.step-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.step-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.1s;
+  position: relative;
+}
+
+.step-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.step-btn.active {
+  background: white;
+  border-color: white;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.step-btn.playing {
+  animation: pulse 0.2s ease-out;
+  border-color: #fbbf24;
+  box-shadow: 0 0 20px #fbbf24;
+}
+
+/* Drum-specific colors */
+.kick-step.active {
+  background: #ec4899;
+  border-color: #ec4899;
+}
+
+.snare-step.active {
+  background: #fbbf24;
+  border-color: #fbbf24;
+}
+
+.hihat-step.active {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.clap-step.active {
+  background: #f97316;
+  border-color: #f97316;
+}
+
+/* Beat markers */
+.step-btn:nth-child(4n+1) {
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pattern-presets {
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.pattern-presets h3 {
+  color: white;
+  margin: 0 0 15px 0;
+  font-size: 16px;
+}
+
+.preset-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.preset-buttons button {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.preset-buttons button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
